@@ -1,23 +1,23 @@
 {
   "profile": {
     "name": "Achmad Fathullah",
-    "title": "Apple Developer Academy Graduate Cohort 4 | Mobile Engineer | Problem Solver | Enhancing Mobile Performance & User Experience @Qiscus",
+    "title": "Mobile Engineer (Flutter, Android, iOS, React Native) | Apple Developer Academy Cohort 4 Graduate",
     "age": 29,
     "phone": "081573054909",
     "email": "fathullahachmad1996@gmail.com",
     "address": "Malang, East Java, Indonesia",
-    "bio": "Mobile Engineer with 5+ years of experience building mobile applications across iOS (Swift/SwiftUI), Android (Kotlin/Java), Flutter, and React Native. Apple Developer Academy Graduate (Cohort 4), currently working on Qiscus' customer engagement platform where I maintain and optimize production mobile apps used by enterprise clients. Comfortable working cross-functionally with backend engineers, product managers, and designers in Agile/SCRUM teams, and have applied MVVM and Clean Architecture across multiple codebases. Interested in performance tuning, developer tooling, and keeping up with new mobile platform releases.",
+    "bio": "Mobile Engineer with 5+ years of experience building and maintaining mobile applications across Flutter, Android (Kotlin/Java), iOS (Swift/SwiftUI), and React Native. Apple Developer Academy Graduate (Cohort 4), with experience at Qiscus building and optimizing production mobile SDKs and customer engagement apps, as well as Android client delivery at Vascomm and mobile banking/backend work at Bank Mandiri Taspen. Comfortable collaborating cross-functionally with backend engineers, product managers, and designers in Agile/SCRUM teams, applying MVVM and Clean Architecture, and tuning app performance with profiling and crash monitoring tools.",
     "avatar": "/avatar.jpeg",
     "yearsOfExperience": "5+",
     "positionSummaries": {
-      "flutter": "Mobile Developer with hands-on experience in Flutter and Dart, working on the Qiscus SDK's Flutter implementation alongside native Android and iOS builds. Comfortable with BLoC and Provider for state management, and used to keeping a single Flutter codebase in sync with platform-specific behavior on iOS and Android.",
+      "flutter": "Mobile Engineer with hands-on experience in Flutter and Dart, including maintaining the Flutter wrapper over Qiscus' native Android and iOS chat SDKs and building standalone Flutter apps with Clean Architecture. Comfortable with Riverpod, BLoC, and Provider for state management, platform channels, local persistence (Sqflite, Hive), and keeping Flutter behavior aligned across iOS and Android.",
       "android": "Android Developer with 5+ years writing Kotlin and Java, from client-facing apps at Vascomm to Qiscus' Android SDK and customer engagement app. Applies MVVM with Android Architecture Components (ViewModel, LiveData, Room), Retrofit for networking, and profiles apps with Android Studio Profiler and LeakCanary to track down performance issues.",
       "ios": "iOS Developer trained at Apple Developer Academy (Cohort 4) and now building iOS features for Qiscus' chat SDK. Works in Swift and SwiftUI, has used UIKit, Combine, and Core Data on earlier projects, and follows Apple's Human Interface Guidelines for UI work.",
       "react-native": "Mobile Developer who has shipped React Native features alongside native iOS/Android/Flutter work at Qiscus. Comfortable moving between JavaScript/TypeScript and native codebases, and familiar with the tradeoffs of cross-platform development from working all four stacks side by side.",
-      "mobile": "Mobile Engineer covering iOS, Android, Flutter, and React Native, currently maintaining production apps at Qiscus' customer engagement platform. Works across the full lifecycle - feature development, debugging, performance profiling, and CI/CD - and collaborates directly with backend, product, and design in an Agile/SCRUM setup.",
+      "mobile": "Mobile Engineer covering Flutter, Android, iOS, and React Native, with production experience maintaining Qiscus' chat SDKs and customer engagement apps. Works across the full lifecycle — feature development, debugging, performance profiling, unit testing, and CI/CD — collaborating directly with backend, product, and design in an Agile/SCRUM setup.",
       "web": "Full-stack background from freelance and contract work (Laravel Lumen, Zend Framework, CodeIgniter, PostgreSQL/MySQL) prior to specializing in mobile. Comfortable with REST API design and backend integration, which carries over into building web-facing tools and admin panels."
     },
-    "cvLink": "https://1drv.ms/b/s!AtI7s8jKZxi3gdIwCTV0Uz-xGil3FA?e=cxQieY",
+    "cvLink": "",
     "social": {
       "github": "https://github.com/amed12",
       "linkedin": "http://www.linkedin.com/in/fathullahachmad",
@@ -62,7 +62,7 @@
       "startDate": "January 2023",
       "endDate": "Present",
       "duration": "2 years 10 months",
-      "description": "Mobile Application Development & Support - Design, develop, and maintain mobile applications across Flutter, Android (Kotlin/Java), iOS (Swift), and React Native platforms for Qiscus customer engagement platform. Debug and resolve technical issues ensuring app stability and performance.\n\nPerformance Optimization - Monitor and optimize app performance using profiling tools (Android Studio Profiler, Xcode Instruments, Firebase Performance). Implement performance improvements including lazy loading, efficient caching, and memory optimization.\n\nTesting & Quality Assurance - Write and maintain unit tests using JUnit and Mockito. Conduct code reviews and ensure code quality standards. Contribute to improving test coverage and reliability.\n\nIncident Management - Work with support team to investigate and resolve customer-reported issues. Participate in on-call rotation for production support. Use Firebase Crashlytics for crash monitoring and resolution.\n\nCross-functional Collaboration - Communicate with backend engineers, product managers, and designers in Agile/SCRUM environment. Participate in sprint planning, daily standups, and retrospectives.\n\nAutomation & CI/CD - Develop automation scripts and tools to improve development efficiency. Work with CI/CD pipelines for automated builds and deployments."
+      "description": "Cross-Platform Mobile Engineering - Designed, developed, and maintained mobile SDKs and customer engagement applications across Flutter, Android (Kotlin/Java), iOS (Swift), and React Native, keeping feature parity and debugging platform-specific issues.\n\nPerformance Optimization - Profiled mobile applications using Android Studio Profiler, Xcode Instruments, and Firebase Performance; implemented lazy loading, caching, and memory optimizations.\n\nTesting & Code Quality - Wrote and maintained unit tests with JUnit and Mockito, conducted peer code reviews, and upheld codebase reliability standards.\n\nProduction Support & Incident Resolution - Partnered with support teams and participated in on-call rotation to investigate customer-reported issues and resolve crashes tracked via Firebase Crashlytics.\n\nCross-Functional Collaboration & CI/CD - Worked with backend engineers, product managers, and designers in Agile/SCRUM sprints, and maintained automation scripts and CI/CD pipelines for automated builds and releases."
     },
     {
       "id": "exp2",
@@ -404,9 +404,9 @@
     },
     {
       "id": "proj11",
-      "title": "KepoIn - Personal Care Tracking App",
+      "title": "KepoIn - Personal Care & Item Tracking App",
       "category": "mobile",
-      "description": "Personal care tracker for medication schedules, skincare routines, and other recurring self-care tasks. Organized category-first — each category (health, skincare, warranty, mileage) behaves like its own mini-app with its own reminders and progress log, on top of a Flutter clean-architecture setup with Riverpod and a repository pattern.",
+      "description": "Cross-platform mobile app (Android & iOS) built with Flutter for tracking medication schedules, skincare routines, warranties, mileage, and recurring personal items. Organized category-first on Clean Architecture with Riverpod, Repository Pattern, Firebase Auth, Cloud Firestore, Shared Preferences, TDD, and Conventional Commits. Companion Flutter & web repos: github.com/amed12/kepoin-flutter and github.com/sun3dev/sun3dev.github.io.",
       "image": "/projects/kepoin.png",
       "link": "https://github.com/amed12/care_minder",
       "learningProject": false,
@@ -415,6 +415,9 @@
         "Dart",
         "Riverpod",
         "Firebase",
+        "Firebase Auth",
+        "Cloud Firestore",
+        "Shared Preferences",
         "Clean Architecture",
         "Repository Pattern",
         "Conventional Commits",
@@ -499,9 +502,9 @@
     },
     {
       "id": "proj16",
-      "title": "Qiscus Chat SDK - Flutter",
+      "title": "Qiscus Chat SDK - Flutter Integration",
       "category": "mobile",
-      "description": "Flutter wrapper over the native Qiscus Android and iOS SDKs, exposed through a single Dart API via platform channels so app teams don't have to write chat logic twice. Uses Sqflite for local message storage and Provider for state management.",
+      "description": "Public Flutter SDK wrapper integrating Qiscus' native Android and iOS chat SDKs through a unified Dart API and platform channels for mobile apps. Supports WebSocket real-time messaging, local message persistence with Sqflite, and Provider state management.",
       "image": "/projects/qiscus-flutter.png",
       "link": "https://github.com/qiscus/qiscus-chat-sdk-flutter",
       "learningProject": false,
@@ -509,6 +512,8 @@
         "Flutter",
         "Dart",
         "Platform Channels",
+        "Android",
+        "iOS",
         "WebSocket",
         "Sqflite",
         "Provider"
@@ -1028,19 +1033,6 @@
       "id": "proj48"
     },
     {
-      "title": "Kepoin",
-      "category": "mobile",
-      "description": "Kepoin - Your Pocket Toolbox monorepo workspace",
-      "image": "",
-      "link": "",
-      "learningProject": false,
-      "technologies": [
-        "Dart",
-        "Flutter"
-      ],
-      "id": "proj49"
-    },
-    {
       "title": "Learnwithfath.Github.Io",
       "category": "other",
       "description": "Interactive learning platform using Google Codelabs",
@@ -1167,34 +1159,6 @@
       "learningProject": true,
       "technologies": [],
       "id": "proj59"
-    },
-    {
-      "title": "Sun3Dev.Github.Io",
-      "category": "other",
-      "description": "This is the web deployment of CareMinderApp, a comprehensive digital companion for personal care management.",
-      "image": "",
-      "link": "https://github.com/sun3dev/sun3dev.github.io",
-      "learningProject": false,
-      "technologies": [],
-      "id": "proj67"
-    },
-    {
-      "title": "Kepoin Flutter",
-      "category": "mobile",
-      "description": "KepoIn - Track and manage your items efficiently.",
-      "image": "",
-      "link": "https://github.com/amed12/kepoin-flutter",
-      "learningProject": false,
-      "technologies": [
-        "Cloud Firestore",
-        "Dart",
-        "Firebase",
-        "Firebase Auth",
-        "Flutter",
-        "Riverpod",
-        "Shared Preferences"
-      ],
-      "id": "proj68"
     },
     {
       "title": "Aturen Your Budget",
@@ -1332,6 +1296,35 @@
         "Go"
       ],
       "id": "proj83"
+    },
+    {
+      "id": "proj84",
+      "title": "Marinakam",
+      "category": "mobile",
+      "description": "A Flutter learning app that displays recipes for a selected ingredient using the Spoonacular API and Firebase Storage.",
+      "image": "",
+      "link": "",
+      "learningProject": true,
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "HTTP Client",
+        "Firebase Storage"
+      ]
+    },
+    {
+      "id": "proj85",
+      "title": "Qiscus Multichannel Custom UI Sample",
+      "category": "mobile",
+      "description": "An unofficial Flutter reference app demonstrating a custom chat interface, including message rendering, image uploads, replies, and Riverpod state management.",
+      "image": "",
+      "link": "https://github.com/amed12/qiscus_multichannel_sample_custom_ui",
+      "learningProject": true,
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "Riverpod"
+      ]
     }
   ],
   "testimonials": [
