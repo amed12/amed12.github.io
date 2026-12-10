@@ -18,7 +18,7 @@ const CVPage = ({ data }) => {
   const [targetPosition, setTargetPosition] = useState('all');
 
   const handleDownloadPDF = async () => {
-    if (!data) return;
+    if (!filteredData) return;
 
     try {
       const button = document.getElementById('download-btn');
@@ -77,7 +77,7 @@ const CVPage = ({ data }) => {
         y += 1;
       };
 
-      const { profile, skills, languages, experience, projects, education, certifications, honors } = data;
+      const { profile, skills, languages, experience, projects, education, certifications, honors } = filteredData;
 
       // Header
       pdf.setFont('helvetica', 'bold');
