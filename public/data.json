@@ -863,7 +863,7 @@
       "id": "proj38",
       "title": "Dealaja Flutter - Deal Platform",
       "category": "mobile",
-      "description": "Flutter rewrite of the Dealaja deals platform — same deal browsing and purchase flow as the React Native version, using BLoC for state management this time.",
+      "description": "My largest freelance project: I designed and delivered Dealaja's mobile app end to end, from the initial design through release on the Apple App Store (iOS) and Google Play (Android). I rebuilt the React Native app in Flutter, carrying over deal browsing and purchasing and using BLoC for state management.",
       "learningProject": false,
       "image": "/projects/dealaja-flutter.png",
       "link": "",
