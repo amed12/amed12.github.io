@@ -863,17 +863,41 @@
       "id": "proj38",
       "title": "Dealaja Flutter - Deal Platform",
       "category": "mobile",
-      "description": "My largest freelance project: I designed and delivered Dealaja's mobile app end to end, from the initial design through release on the Apple App Store (iOS) and Google Play (Android). I rebuilt the React Native app in Flutter, carrying over deal browsing and purchasing and using BLoC for state management.",
+      "description": "Largest freelance mobile project: designed and delivered Dealaja end-to-end in Flutter (Android & iOS) using BLoC, Firebase, and REST APIs through Apple App Store and Google Play release.",
       "learningProject": false,
       "image": "/projects/dealaja-flutter.png",
-      "link": "",
+      "link": "https://play.google.com/store/apps/details?id=com.dealaja.prod",
       "technologies": [
         "Flutter",
         "Dart",
         "BLoC",
         "Firebase",
-        "REST API"
-      ]
+        "REST API",
+        "Android",
+        "iOS"
+      ],
+      "caseStudy": {
+        "badge": "Featured Case Study",
+        "role": "End-to-End Mobile Engineer (Design, Architecture & Store Release)",
+        "summary": "Largest freelance mobile project: designed and built end-to-end in Flutter from initial UI/architecture through production release on Apple App Store (iOS) and Google Play (Android), carrying over deal browsing and purchase flows with BLoC state management.",
+        "scope": [
+          "End-to-end product engineering from design implementation to production release",
+          "Deal discovery and purchase flow built with Flutter, Dart, and BLoC state management",
+          "REST API and Firebase integration across Android and iOS targets",
+          "Production store submission and release on Apple App Store and Google Play"
+        ],
+        "storeLinks": [
+          {
+            "label": "Google Play",
+            "url": "https://play.google.com/store/apps/details?id=com.dealaja.prod"
+          },
+          {
+            "label": "Apple App Store",
+            "url": "https://apps.apple.com/pl/app/dealaja/id6744938650"
+          }
+        ],
+        "screenshotNote": "No Dealaja screenshots are present in public/projects/; fallback card preview is used."
+      }
     },
     {
       "id": "proj39",
