@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ExternalLink, ChevronLeft, ChevronRight, BookOpen, X, CheckCircle2 } from 'lucide-react';
 
 const Projects = ({ projects }) => {
   const [filter, setFilter] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
   const projectsPerPage = 8;
 
   // Reset to page 1 when filter changes. Must run before the early return
@@ -119,10 +120,75 @@ const Projects = ({ projects }) => {
     return pages;
   };
 
+  const featuredCaseStudies = projects.filter((p) => p.caseStudy);
+
   return (
     <section id="projects-section" className="py-16 bg-gray-50">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl font-bold mb-8 text-center">Projects</h2>
+
+        {/* Featured Case Studies */}
+        {featuredCaseStudies.length > 0 && (
+          <div className="max-w-5xl mx-auto mb-12 space-y-6">
+            {featuredCaseStudies.map((project) => (
+              <div
+                key={`case-study-${project.id}`}
+                className="bg-white rounded-2xl border border-primary-100 shadow-sm p-6 md:p-8"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide bg-primary-50 text-primary-700 px-3 py-1 rounded-full">
+                    <BookOpen className="w-3.5 h-3.5" />
+                    {project.caseStudy.badge || 'Case Study'}
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {project.technologies?.slice(0, 5).map((tech, idx) => (
+                      <span
+                        key={idx}
+                        className="text-xs bg-gray-100 text-gray-700 px-2.5 py-1 rounded"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <h3 className="text-2xl font-bold text-gray-900 mb-1">{project.title}</h3>
+                {project.caseStudy.role && (
+                  <p className="text-sm font-medium text-primary-700 mb-3">{project.caseStudy.role}</p>
+                )}
+                <p className="text-gray-700 mb-4">{project.caseStudy.summary}</p>
+
+                {project.caseStudy.scope?.length > 0 && (
+                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 mb-5">
+                    {project.caseStudy.scope.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2 text-sm text-gray-700">
+                        <CheckCircle2 className="w-4 h-4 text-primary-600 shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {project.caseStudy.storeLinks?.length > 0 && (
+                  <div className="flex flex-wrap gap-3">
+                    {project.caseStudy.storeLinks.map((store) => (
+                      <a
+                        key={store.url}
+                        href={store.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-600 text-white hover:bg-primary-700 text-sm font-medium transition-colors"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        {store.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Filter Buttons */}
         <div className="flex flex-wrap justify-center gap-3 mb-8">
@@ -168,7 +234,14 @@ const Projects = ({ projects }) => {
               </div>
 
               {/* Project Info */}
-              <h3 className="text-xl font-bold mb-2">{project.title}</h3>
+              <div className="flex items-start justify-between gap-2 mb-2">
+                <h3 className="text-xl font-bold">{project.title}</h3>
+                {project.caseStudy && (
+                  <span className="shrink-0 text-xs font-medium bg-primary-100 text-primary-700 px-2 py-0.5 rounded">
+                    Case Study
+                  </span>
+                )}
+              </div>
               <p className="text-gray-600 text-sm mb-4 flex-1 line-clamp-3">{project.description}</p>
 
               {/* Technologies */}
@@ -188,18 +261,30 @@ const Projects = ({ projects }) => {
                 )}
               </div>
 
-              {/* Link */}
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-medium text-sm"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  View Project
-                </a>
-              )}
+              {/* Actions */}
+              <div className="flex flex-wrap items-center gap-3 mt-auto">
+                {project.caseStudy && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCaseStudy(project)}
+                    className="inline-flex items-center gap-1.5 text-primary-700 hover:text-primary-800 font-semibold text-sm"
+                  >
+                    <BookOpen className="w-4 h-4" />
+                    Read Case Study
+                  </button>
+                )}
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-medium text-sm"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    View Project
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>
@@ -268,6 +353,99 @@ const Projects = ({ projects }) => {
           </div>
         )}
       </div>
+
+      {/* Case Study Modal */}
+      {selectedCaseStudy && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-study-modal-title"
+        >
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 shadow-xl">
+            <div className="flex items-start justify-between gap-4 mb-4">
+              <div>
+                <span className="inline-block text-xs font-semibold uppercase tracking-wide bg-primary-50 text-primary-700 px-2.5 py-1 rounded-full mb-2">
+                  {selectedCaseStudy.caseStudy.badge || 'Case Study'}
+                </span>
+                <h3 id="case-study-modal-title" className="text-2xl font-bold text-gray-900">
+                  {selectedCaseStudy.title}
+                </h3>
+                {selectedCaseStudy.caseStudy.role && (
+                  <p className="text-sm font-medium text-primary-700 mt-1">
+                    {selectedCaseStudy.caseStudy.role}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedCaseStudy(null)}
+                aria-label="Close case study"
+                className="p-2 rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <p className="text-gray-700 mb-5">{selectedCaseStudy.caseStudy.summary}</p>
+
+            {selectedCaseStudy.caseStudy.scope?.length > 0 && (
+              <div className="mb-5">
+                <h4 className="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2">
+                  End-to-End Scope
+                </h4>
+                <ul className="space-y-2">
+                  {selectedCaseStudy.caseStudy.scope.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-sm text-gray-700">
+                      <CheckCircle2 className="w-4 h-4 text-primary-600 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {selectedCaseStudy.technologies?.length > 0 && (
+              <div className="mb-5">
+                <h4 className="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2">
+                  Tech Stack
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedCaseStudy.technologies.map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className="text-xs bg-primary-50 text-primary-700 px-2.5 py-1 rounded"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {selectedCaseStudy.caseStudy.screenshotNote && (
+              <p className="text-xs text-gray-500 mb-5">{selectedCaseStudy.caseStudy.screenshotNote}</p>
+            )}
+
+            {selectedCaseStudy.caseStudy.storeLinks?.length > 0 && (
+              <div className="flex flex-wrap gap-3 pt-4 border-t">
+                {selectedCaseStudy.caseStudy.storeLinks.map((store) => (
+                  <a
+                    key={store.url}
+                    href={store.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-600 text-white hover:bg-primary-700 text-sm font-medium transition-colors"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    {store.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   );
 };
