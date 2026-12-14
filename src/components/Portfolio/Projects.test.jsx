@@ -24,6 +24,10 @@ describe('Projects case study', () => {
           { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.dealaja.prod' },
           { label: 'Apple App Store', url: 'https://apps.apple.com/pl/app/dealaja/id6744938650' },
         ],
+        screenshots: [
+          '/projects/dealaja-flutter.png',
+          '/projects/dealaja-flutter-2.png',
+        ],
       },
     },
   ];
@@ -36,6 +40,8 @@ describe('Projects case study', () => {
     expect(screen.getByText('End-to-end Flutter architecture')).toBeTruthy();
     expect(screen.getByRole('link', { name: /Google Play/i })).toBeTruthy();
     expect(screen.getByRole('link', { name: /Apple App Store/i })).toBeTruthy();
+    expect(screen.getByAltText('Dealaja Flutter - Deal Platform screenshot 1')).toBeTruthy();
+    expect(screen.getByAltText('Dealaja Flutter - Deal Platform screenshot 2')).toBeTruthy();
   });
 
   it('opens and closes the case study modal from the project card', () => {

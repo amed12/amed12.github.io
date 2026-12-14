@@ -896,7 +896,13 @@
             "url": "https://apps.apple.com/pl/app/dealaja/id6744938650"
           }
         ],
-        "screenshotNote": "No Dealaja screenshots are present in public/projects/; fallback card preview is used."
+        "screenshots": [
+          "/projects/dealaja-flutter.png",
+          "/projects/dealaja-flutter-2.png",
+          "/projects/dealaja-flutter-3.png",
+          "/projects/dealaja-flutter-4.png",
+          "/projects/dealaja-flutter-5.png"
+        ]
       }
     },
     {

@@ -169,6 +169,24 @@ const Projects = ({ projects }) => {
                   </ul>
                 )}
 
+                {project.caseStudy.screenshots?.length > 0 && (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-5">
+                    {project.caseStudy.screenshots.map((src, idx) => (
+                      <div
+                        key={src}
+                        className="aspect-[9/16] rounded-xl overflow-hidden bg-gray-100 border border-gray-200 shadow-xs"
+                      >
+                        <img
+                          src={src}
+                          alt={`${project.title} screenshot ${idx + 1}`}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 {project.caseStudy.storeLinks?.length > 0 && (
                   <div className="flex flex-wrap gap-3">
                     {project.caseStudy.storeLinks.map((store) => (
@@ -418,6 +436,29 @@ const Projects = ({ projects }) => {
                     >
                       {tech}
                     </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {selectedCaseStudy.caseStudy.screenshots?.length > 0 && (
+              <div className="mb-5">
+                <h4 className="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2">
+                  App Screenshots
+                </h4>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {selectedCaseStudy.caseStudy.screenshots.map((src, idx) => (
+                    <div
+                      key={src}
+                      className="aspect-[9/16] rounded-lg overflow-hidden bg-gray-100 border border-gray-200"
+                    >
+                      <img
+                        src={src}
+                        alt={`${selectedCaseStudy.title} screenshot ${idx + 1}`}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
                   ))}
                 </div>
               </div>
